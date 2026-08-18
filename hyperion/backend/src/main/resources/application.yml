@@ -1,0 +1,70 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hyperion-backend
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:hyperion}
+    username: ${DB_USER:hyperion}
+    password: ${DB_PASSWORD:hyperion}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: public
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+hyperion:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-please-change-me}
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 30
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
+  ai:
+    provider: ${AI_PROVIDER:openai}
+    api-key: ${AI_API_KEY:}
+    local-llm-url: ${LOCAL_LLM_URL:}
+  storage:
+    provider: ${STORAGE_PROVIDER:local}
+    bucket: ${STORAGE_BUCKET:hyperion-files}
+    local-path: ${STORAGE_LOCAL_PATH:./uploads}
+  git:
+    github-webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
+    gitlab-webhook-secret: ${GITLAB_WEBHOOK_SECRET:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    root: INFO
+    com.hyperion: DEBUG
