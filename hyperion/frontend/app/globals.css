@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   HYPERION Design System — Fluent / Windows 11 inspired tokens
+   Themes: light · dark · windows-default · red · blue
+   ========================================================================= */
+
+:root {
+  --hy-font-ui: "Segoe UI Variable", "Segoe UI", "Vazirmatn", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  --hy-font-mono: "Cascadia Code", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hy-radius: 8px;
+}
+
+/* ---------- Windows 11 Light (default) ---------- */
+[data-theme="light"] {
+  --hy-bg: #f3f3f3;
+  --hy-bg-elevated: #fbfbfb;
+  --hy-bg-mica: rgba(243, 243, 243, 0.78);
+  --hy-bg-card: #ffffff;
+  --hy-border: #e5e5e5;
+  --hy-border-subtle: #ececec;
+  --hy-fg: #1b1b1b;
+  --hy-fg-muted: #5c5c5c;
+  --hy-fg-subtle: #8a8a8a;
+  --hy-accent: #0078d4;
+  --hy-accent-hover: #106ebe;
+  --hy-accent-fg: #ffffff;
+  --hy-success: #0f7b3f;
+  --hy-warning: #9d5d00;
+  --hy-danger: #c42b1c;
+  --hy-info: #0078d4;
+}
+
+/* ---------- Windows 11 Dark ---------- */
+[data-theme="dark"] {
+  --hy-bg: #1f1f1f;
+  --hy-bg-elevated: #262626;
+  --hy-bg-mica: rgba(32, 32, 32, 0.82);
+  --hy-bg-card: #2c2c2c;
+  --hy-border: #3d3d3d;
+  --hy-border-subtle: #333333;
+  --hy-fg: #f2f2f2;
+  --hy-fg-muted: #c6c6c6;
+  --hy-fg-subtle: #8f8f8f;
+  --hy-accent: #60cdff;
+  --hy-accent-hover: #7fd6ff;
+  --hy-accent-fg: #0b1620;
+  --hy-success: #6ccb5f;
+  --hy-warning: #fce100;
+  --hy-danger: #ff99a4;
+  --hy-info: #60cdff;
+}
+
+/* ---------- Windows Default (classic Fluent blue, light chrome) ---------- */
+[data-theme="windows-default"] {
+  --hy-bg: #e8eef7;
+  --hy-bg-elevated: #f4f8fd;
+  --hy-bg-mica: rgba(232, 238, 247, 0.8);
+  --hy-bg-card: #ffffff;
+  --hy-border: #d3dfef;
+  --hy-border-subtle: #e2eaf5;
+  --hy-fg: #1a1f2b;
+  --hy-fg-muted: #4d5768;
+  --hy-fg-subtle: #808da3;
+  --hy-accent: #0067c0;
+  --hy-accent-hover: #0058a3;
+  --hy-accent-fg: #ffffff;
+  --hy-success: #0f7b3f;
+  --hy-warning: #9d5d00;
+  --hy-danger: #c42b1c;
+  --hy-info: #0067c0;
+}
+
+/* ---------- Red accent theme ---------- */
+[data-theme="red"] {
+  --hy-bg: #201414;
+  --hy-bg-elevated: #2a1919;
+  --hy-bg-mica: rgba(32, 20, 20, 0.82);
+  --hy-bg-card: #301c1c;
+  --hy-border: #4a2a2a;
+  --hy-border-subtle: #3a2222;
+  --hy-fg: #f5eaea;
+  --hy-fg-muted: #d3b9b9;
+  --hy-fg-subtle: #a98787;
+  --hy-accent: #ff5f5f;
+  --hy-accent-hover: #ff7a7a;
+  --hy-accent-fg: #200a0a;
+  --hy-success: #6ccb5f;
+  --hy-warning: #fce100;
+  --hy-danger: #ff99a4;
+  --hy-info: #ff9d9d;
+}
+
+/* ---------- Blue accent theme ---------- */
+[data-theme="blue"] {
+  --hy-bg: #0e1626;
+  --hy-bg-elevated: #131d33;
+  --hy-bg-mica: rgba(14, 22, 38, 0.82);
+  --hy-bg-card: #17233d;
+  --hy-border: #29385a;
+  --hy-border-subtle: #202e4a;
+  --hy-fg: #eaf1fb;
+  --hy-fg-muted: #b7c6e0;
+  --hy-fg-subtle: #8296bc;
+  --hy-accent: #3aa0ff;
+  --hy-accent-hover: #5cb2ff;
+  --hy-accent-fg: #051222;
+  --hy-success: #6ccb5f;
+  --hy-warning: #fce100;
+  --hy-danger: #ff99a4;
+  --hy-info: #3aa0ff;
+}
+
+* { border-color: var(--hy-border); }
+
+html, body {
+  height: 100%;
+  background: var(--hy-bg);
+  color: var(--hy-fg);
+  font-family: var(--hy-font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[dir="rtl"] body { direction: rtl; }
+html[dir="ltr"] body { direction: ltr; }
+
+/* Density */
+html[data-density="compact"] { --hy-space: 0.75; }
+html[data-density="comfortable"] { --hy-space: 1; }
+
+/* Fluent acrylic/mica surfaces */
+.hy-mica {
+  background: var(--hy-bg-mica);
+  backdrop-filter: blur(40px) saturate(1.1);
+  -webkit-backdrop-filter: blur(40px) saturate(1.1);
+}
+.hy-acrylic {
+  background: color-mix(in srgb, var(--hy-bg-card) 78%, transparent);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+}
+
+.hy-card {
+  background: var(--hy-bg-card);
+  border: 1px solid var(--hy-border);
+  border-radius: var(--hy-radius);
+}
+
+.hy-focus-ring:focus-visible {
+  outline: 2px solid var(--hy-accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--hy-fg-subtle);
+  opacity: .4;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* RTL-aware utility flips for icons that imply direction */
+html[dir="rtl"] .hy-flip-rtl { transform: scaleX(-1); }
+
+/* Kanban / drag ghost */
+.hy-drag-ghost { opacity: 0.5; }
+
+/* Simple gantt grid lines */
+.hy-gantt-grid {
+  background-image: linear-gradient(to right, var(--hy-border-subtle) 1px, transparent 1px);
+}
